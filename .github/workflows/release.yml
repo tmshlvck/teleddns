@@ -277,8 +277,8 @@ jobs:
       - name: Upload and publish to APT repo
         env:
           SSH_KEY: ${{ secrets.APT_SSH_KEY }}
-          SSH_HOST: ${{ secrets.APT_SSH_HOST }}
-          SSH_USER: ${{ secrets.APT_SSH_USER }}
+          SSH_HOST: ${{ vars.APT_SSH_HOST }}
+          SSH_USER: ${{ vars.APT_SSH_USER }}
         run: |
           mkdir -p ~/.ssh
           printf '%s\n' "$SSH_KEY" > ~/.ssh/id_ed25519
